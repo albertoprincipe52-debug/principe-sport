@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b50"><title>PRÍNCIPE SPORT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#102b50;--blue:#1262c5;--gold:#f2c34e;--bg:#f2f5fa;--ink:#172338}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,Arial;color:var(--ink)}
+header{background:linear-gradient(110deg,#081b35,#164a89);color:white;padding:18px 20px;border-bottom:4px solid var(--gold)}
+.brand{font-size:clamp(22px,4vw,34px);font-weight:900;letter-spacing:.5px}.tag{color:#d9e7fa;font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#0d2342;position:sticky;top:0;z-index:2}
+nav button{white-space:nowrap;background:#1d3c65;color:white;border:0;border-radius:9px;padding:10px 13px;font-weight:650}
+nav button.active{background:var(--gold);color:#172338}
+main{max-width:1150px;margin:18px auto;padding:0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:white;border-radius:14px;padding:16px;box-shadow:0 2px 10px #102b5010;margin-bottom:13px}
+.metric{font-size:24px;font-weight:850;color:#1458a5}.muted{color:#68778d;font-size:13px}
+h2{margin:4px 0 14px;font-size:21px}h3{margin:0 0 10px}
+label{display:block;font-size:13px;font-weight:700;margin:9px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid #ccd5e2;border-radius:9px;background:white;font:inherit}
+button.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:750;margin-top:12px}
+button.secondary{background:#e8eef7;color:#153b68;border:0;border-radius:8px;padding:8px 11px}
+button.danger{background:#ffe9e9;color:#a21b1b;border:0;border-radius:8px;padding:8px 10px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-items:end}
+form button{grid-column:1/-1;justify-self:start}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e7ecf3}th{color:#5d6c80;font-size:12px}
+.tablewrap{overflow:auto}.notice{padding:12px;border-radius:10px;background:#fff7df;color:#77540b;font-size:13px}
+.hidden{display:none!important}.pill{background:#edf3fb;padding:4px 8px;border-radius:20px;font-size:12px}
+footer{text-align:center;color:#758197;padding:25px;font-size:12px}
+@media(max-width:560px){main{padding:0 10px}.card{padding:13px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<header><div class="brand">♛ PRÍNCIPE SPORT</div><div class="tag">Tu pasión por el deporte, nuestro compromiso.</div></header>
+<nav id="nav">
+<button data-tab="inicio" class="active">Inicio</button><button data-tab="productos">Inventario</button><button data-tab="ventas">Ventas</button><button data-tab="clientes">Clientes</button><button data-tab="gastos">Gastos</button><button data-tab="reportes">Ganancias y reportes</button>
+</nav>
+<main>
+<section id="inicio" class="view">
+<h2>Panel de administración</h2>
+<div class="grid">
+<div class="card"><div class="muted">Ventas registradas</div><div class="metric" id="mVentas">S/ 0.00</div></div>
+<div class="card"><div class="muted">Productos en inventario</div><div class="metric" id="mStock">0</div></div>
+<div class="card"><div class="muted">Clientes</div><div class="metric" id="mClientes">0</div></div>
+<div class="card"><div class="muted">Ganancia estimada</div><div class="metric" id="mGanancia">S/ 0.00</div></div>
+</div>
+<div class="card"><h3>Actividad reciente</h3><div id="recent" class="muted">Aún no hay movimientos.</div></div>
+<div class="notice">Los datos se guardan en este navegador y dispositivo. Para usar el mismo registro en celular y computadora se necesita configurar una base de datos en línea.</div>
+</section>
+<section id="productos" class="view hidden">
+<h2>Inventario deportivo</h2><div class="card"><h3>Agregar producto</h3>
+<form id="productForm">
+<div><label>Producto</label><input name="name" required placeholder="Camiseta deportiva"></div>
+<div><label>Categoría</label><select name="category"><option>Camisetas y uniformes</option><option>Pelotas</option><option>Zapatillas</option><option>Accesorios</option><option>Medias</option><option>Bolsos</option><option>Otros</option></select></div>
+<div><label>Marca</label><input name="brand" placeholder="Marca"></div><div><label>Talla / número</label><input name="size" placeholder="M, L, 38, 5..."></div>
+<div><label>Color</label><input name="color" placeholder="Negro"></div><div><label>Costo de compra (S/)</label><input name="cost" type="number" min="0" step=".01" required></div>
+<div><label>Precio de venta (S/)</label><input name="price" type="number" min=".01" step=".01" required></div><div><label>Stock inicial</label><input name="stock" type="number" min="0" step="1" required></div>
+<button class="primary">Guardar producto</button></form></div>
+<div class="card"><h3>Productos registrados</h3><div class="tablewrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Variante</th><th>Costo</th><th>Precio</th><th>Stock</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div></div>
+</section>
+<section id="ventas" class="view hidden">
+<h2>Registrar venta</h2><div class="card"><form id="saleForm">
+<div><label>Producto</label><select name="product" id="saleProduct" required></select></div>
+<div><label>Cantidad</label><input name="qty" type="number" min="1" step="1" value="1" required></div>
+<div><label>Cliente (opcional)</label><select name="client" id="saleClient"><option value="">Venta general</option></select></div>
+<button class="primary">Confirmar venta</button></form></div>
+<div class="card"><h3>Historial de ventas</h3><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Total</th><th>Utilidad</th></tr></thead><tbody id="saleRows"></tbody></table></div></div>
+</section>
+<section id="clientes" class="view hidden">
+<h2>Clientes</h2><div class="card"><form id="clientForm">
+<div><label>Nombre</label><input name="name" required></div><div><label>Teléfono</label><input name="phone" placeholder="Opcional"></div><button class="primary">Agregar cliente</button></form></div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Teléfono</th><th></th></tr></thead><tbody id="clientRows"></tbody></table></div></div>
+</section>
+<section id="gastos" class="view hidden">
+<h2>Gastos del negocio</h2><div class="card"><form id="expenseForm">
+<div><label>Descripción</label><input name="description" required placeholder="Alquiler, transporte..."></div><div><label>Importe (S/)</label><input name="amount" type="number" min=".01" step=".01" required></div><button class="primary">Registrar gasto</button></form></div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Descripción</th><th>Importe</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+</section>
+<section id="reportes" class="view hidden">
+<h2>Ganancias y reportes</h2><div class="grid">
+<div class="card"><div class="muted">Ingresos por ventas</div><div class="metric" id="rIngresos">S/ 0.00</div></div>
+<div class="card"><div class="muted">Costo de mercadería vendida</div><div class="metric" id="rCosto">S/ 0.00</div></div>
+<div class="card"><div class="muted">Gastos operativos</div><div class="metric" id="rGastos">S/ 0.00</div></div>
+<div class="card"><div class="muted">Ganancia neta estimada</div><div class="metric" id="rNeta">S/ 0.00</div></div>
+</div>
+<div class="card"><h3>Respaldo de datos</h3><p class="muted">Descarga una copia de tus registros o restaura una copia anterior.</p><button class="primary" id="backup">Descargar copia de seguridad</button> <label>Restaurar copia JSON</label><input id="restore" type="file" accept=".json,application/json"><button class="secondary" id="csv">Exportar ventas CSV</button></div>
+</section>
+</main><footer>PRÍNCIPE SPORT · Administración deportiva</footer>
+<script>
+const KEY='principeSportDataV1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"sales":[],"clients":[],"expenses":[]}');
+const money=n=>'S/ '+Number(n||0).toFixed(2), date=()=>new Date().toLocaleString('es-PE');
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function del(type,id){if(confirm('¿Eliminar este registro?')){db[type]=db[type].filter(x=>x.id!==id);save()}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));render()});
+document.getElementById('productForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.products.push({id:Date.now(),name:f.get('name'),category:f.get('category'),brand:f.get('brand'),size:f.get('size'),color:f.get('color'),cost:+f.get('cost'),price:+f.get('price'),stock:+f.get('stock')});e.target.reset();save()};
+document.getElementById('saleForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),p=db.products.find(x=>x.id===+f.get('product')),q=+f.get('qty');if(!p||q<1||q>p.stock){alert('Revisa el producto y el stock disponible.');return}db.sales.push({id:Date.now(),date:date(),product:p.name,qty:q,total:p.price*q,cost:p.cost*q,client:f.get('client')});p.stock-=q;e.target.reset();save()};
+document.getElementById('clientForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.clients.push({id:Date.now(),name:f.get('name'),phone:f.get('phone')});e.target.reset();save()};
+document.getElementById('expenseForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.expenses.push({id:Date.now(),date:date(),description:f.get('description'),amount:+f.get('amount')});e.target.reset();save()};
+function render(){
+let income=db.sales.reduce((a,x)=>a+x.total,0),cost=db.sales.reduce((a,x)=>a+x.cost,0),expenses=db.expenses.reduce((a,x)=>a+x.amount,0),net=income-cost-expenses;
+mVentas.textContent=money(income);mStock.textContent=db.products.reduce((a,x)=>a+x.stock,0);mClientes.textContent=db.clients.length;mGanancia.textContent=money(net);
+rIngresos.textContent=money(income);rCosto.textContent=money(cost);rGastos.textContent=money(expenses);rNeta.textContent=money(net);
+productRows.innerHTML=db.products.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small>${esc(p.brand)}</small></td><td>${esc(p.category)}</td><td>${esc(p.size)} / ${esc(p.color)}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><button class="danger" onclick="del('products',${p.id})">Eliminar</button></td></tr>`).join('')||'<tr><td colspan="7">No hay productos todavía.</td></tr>';
+saleProduct.innerHTML='<option value="">Seleccionar producto</option>'+db.products.filter(p=>p.stock>0).map(p=>`<option value="${p.id}">${esc(p.name)} · ${money(p.price)} · stock ${p.stock}</option>`).join('');
+saleClient.innerHTML='<option value="">Venta general</option>'+db.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+saleRows.innerHTML=db.sales.slice().reverse().map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.product)}</td><td>${s.qty}</td><td>${money(s.total)}</td><td>${money(s.total-s.cost)}</td></tr>`).join('')||'<tr><td colspan="5">No hay ventas todavía.</td></tr>';
+clientRows.innerHTML=db.clients.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td><button class="danger" onclick="del('clients',${c.id})">Eliminar</button></td></tr>`).join('');
+expenseRows.innerHTML=db.expenses.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.description)}</td><td>${money(x.amount)}</td><td><button class="danger" onclick="del('expenses',${x.id})">Eliminar</button></td></tr>`).join('');
+recent.textContent=db.sales.length?db.sales.slice(-3).reverse().map(s=>`${s.product} · ${money(s.total)}`).join(' | '):'Aún no hay movimientos.';
+}
+backup.onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='principe-sport-respaldo.json';a.click();URL.revokeObjectURL(u)};
+restore.onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj.products||!obj.sales||!obj.clients||!obj.expenses)throw Error();db=obj;save();alert('Copia restaurada.')}catch{alert('El archivo no es una copia válida.')}};
+csv.onclick=()=>{let rows=[['Fecha','Producto','Cantidad','Total','Costo','Utilidad'],...db.sales.map(s=>[s.date,s.product,s.qty,s.total,s.cost,s.total-s.cost])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='ventas-principe-sport.csv';a.click()};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

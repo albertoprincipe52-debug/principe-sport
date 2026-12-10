@@ -1,0 +1,9 @@
+{
+  "name": "PRÍNCIPE SPORT",
+  "short_name": "Príncipe Sport",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f5fa",
+  "theme_color": "#102b50",
+  "description": "Sistema de administración de negocio deportivo"
+}
